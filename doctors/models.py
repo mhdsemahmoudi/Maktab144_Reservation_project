@@ -1,7 +1,10 @@
 from django.db import models
 from datetime import date
 from accounts.models import CustomUser
+from django.utils import timezone
 
+def current_year():
+    return timezone.now().year
 
 class MedicalSpecialties(models.Model):
 
@@ -68,5 +71,5 @@ class CapacityRequest(models.Model):
     status = models.CharField(
         max_length=10, choices=Status.choices, default=Status.PENDING
     )
-    year = models.SmallIntegerField(default=date.today().year)
+    year = models.SmallIntegerField(default=current_year)
     month = models.PositiveSmallIntegerField(choices=Month.choices)
