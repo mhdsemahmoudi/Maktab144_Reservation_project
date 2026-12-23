@@ -1,17 +1,25 @@
 from django.db import models
-from datetime import date
-from accounts.models import CustomUser
 from django.utils import timezone
+
+from accounts.models import CustomUser
+
 
 def current_year():
     return timezone.now().year
 
-class MedicalSpecialties(models.Model):
 
+class MedicalSpecialties(models.Model):
     title = models.CharField(max_length=50)
+    title_key = models.CharField(max_length=50, unique=True, editable=False)
+
     parent = models.ForeignKey(
         "self", blank=True, null=True, related_name="children", on_delete=models.CASCADE
     )
+
+    def save(self, *args, **kwargs):
+        text = self.title.replace("ي", "ی").replace("ك", "ک")
+        self.title_key = "".join(char for char in text if char.isalpha()).casefold()
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title
@@ -21,7 +29,6 @@ class MedicalSpecialties(models.Model):
 
 
 class DoctorProfile(models.Model):
-
     user = models.OneToOneField(
         CustomUser, on_delete=models.CASCADE, related_name="doctor_profile"
     )
@@ -42,7 +49,6 @@ class DoctorProfile(models.Model):
 
 
 class CapacityRequest(models.Model):
-
     class Status(models.TextChoices):
         ACCEPT = "ACCEPT", "Accept"
         PENDING = "PENDING", "Pending"
@@ -71,5 +77,5 @@ class CapacityRequest(models.Model):
     status = models.CharField(
         max_length=10, choices=Status.choices, default=Status.PENDING
     )
-    year = models.SmallIntegerField(default=current_year)
+    year = models.IntegerField(default=current_year)
     month = models.PositiveSmallIntegerField(choices=Month.choices)
