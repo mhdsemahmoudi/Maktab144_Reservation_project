@@ -1,7 +1,7 @@
 from django.db import models
-from datetime import date
-from accounts.models import CustomUser
 from django.utils import timezone
+
+from accounts.models import CustomUser
 
 
 def current_year():
