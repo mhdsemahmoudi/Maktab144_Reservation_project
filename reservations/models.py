@@ -1,7 +1,7 @@
 from django.db import models
 
 import patients.models
-from doctors.models import DoctorProfile
+from doctors.models import DoctorProfile,MedicalSpecialties
 from patients.models import PatientProfile
 
 # Create your models here.
@@ -27,7 +27,13 @@ class Reservation(models.Model):
         related_name="reservation_requests",
     )
     doctor = models.ForeignKey(
-        DoctorProfile, on_delete=models.CASCADE, related_name="reservation_requests"
+        DoctorProfile, on_delete=models.SET_NULL, null=True,related_name="reservation_requests"
+    )
+    specialty = models.ForeignKey(
+        MedicalSpecialties,
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        related_name="pending_requests",
     )
     requested_date = models.DateField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -43,6 +49,12 @@ class Reservation(models.Model):
 
         delta = self.requested_date - timezone.now().date()
         return delta.days <= 2
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['patient', 'date_time'], name='reservation_unique_patient_datetime', condition=models.Q(patient__isnull=False)),
+            models.UniqueConstraint(fields=['doctor', 'date_time'], name='UniqueConstraint'),
+        ]
 
 
 class Review(models.Model):
