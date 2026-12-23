@@ -1,0 +1,20 @@
+    <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add an Available Appointment Slot</title>
+</head>
+<body>
+    <main>
+        <h1>Add an Available Appointment Slot</h1>
+        <p>Choose a date and time in the future.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Slot</button>
+        </form>
+    </main>
+</body>
+</html>

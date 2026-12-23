@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Reserve</title>
+</head>
+<body>
+    <h1>Test Reservation</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %}">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    <h2>Available Times:</h2>
+    {% for res in reservations %}
+        <div>
+            <strong>{{ res.date_time }}</strong> - Doctor: {{ res.doctor }}
+            <form method="POST" action="{% url 'reserve_slot' res.id %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit">Reserve</button>
+            </form>
+        </div>
+        <hr>
+    {% endfor %}
+</body>
+</html>
