@@ -1,0 +1,14 @@
+<div class="profile-card">
+    <div class="avatar">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>
+    <h1>Dr. {{ doctor.user.get_full_name }}</h1>
+    <a href="{% url 'doctors:doctors-by-specialty' doctor.specialities_id %}">{{ doctor.specialities.title }}</a>
+    <dl>
+        <dt>University</dt><dd>{{ doctor.university }}</dd>
+        <dt>Medical registration number</dt><dd>{{ doctor.medical_number }}</dd>
+        {% if private %}
+            <dt>Email</dt><dd>{{ doctor.user.email }}</dd>
+            <dt>Phone</dt><dd>{{ doctor.user.phone }}</dd>
+            <dt>Monthly appointment limit</dt><dd>{{ doctor.reserve_number_limit }}</dd>
+        {% endif %}
+    </dl>
+</div>

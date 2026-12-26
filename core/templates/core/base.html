@@ -1,0 +1,7 @@
+{% extends "accounts/base.html" %}
+{% block main %}
+<main class="public">
+    {% for message in messages %}<p role="status" class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% block page %}{% endblock %}
+</main>
+{% endblock %}

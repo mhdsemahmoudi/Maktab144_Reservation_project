@@ -1,0 +1,25 @@
+<form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="fields">
+        {% for field in form %}
+            {% if field.name == "specialities" %}<h2>Professional details</h2>{% endif %}
+            <div class="field field-{{ field.name }}">
+                <div class="label">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>(optional)</small>{% endif %}</label>
+                    {% if field.name == "password" %}<a href="{% url 'accounts:password_reset' %}">Forgot password?</a>{% endif %}
+                </div>
+                <div class="control">
+                    {{ field }}
+                    {% if field.field.widget.input_type == "password" %}
+                        <button type="button" class="toggle" aria-controls="{{ field.id_for_label }}" hidden>Show</button>
+                    {% endif %}
+                </div>
+                {% if field.name == "phone" %}<small>Include your country code, e.g. +989121234567.</small>{% endif %}
+                {% if field.name == "password1" or field.name == "new_password" %}<small>Use at least 6 characters.</small>{% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+    </div>
+    <button type="submit">{{ submit }}</button>
+</form>

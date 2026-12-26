@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block title %}Specialties{% endblock %}
+{% block page %}
+<p class="eyebrow">Medical directory</p>
+<h1>Medical specialties</h1>
+<form method="get" class="specialty-search" role="search">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search specialties" aria-label="Specialty name">
+    <select name="level" aria-label="Specialty type">
+        <option value="">All types</option>
+        <option value="root" {% if level == "root" %}selected{% endif %}>Main specialties</option>
+        <option value="child" {% if level == "child" %}selected{% endif %}>Subspecialties</option>
+    </select>
+    <button>Search</button>
+    {% if q or level %}<a href="{% url 'doctors:specialty-list' %}">Reset</a>{% endif %}
+</form>
+<div class="profiles">
+    {% for specialty in specialties %}
+        <a class="listing" href="{% url 'doctors:doctors-by-specialty' specialty.pk %}">
+            <span class="avatar" aria-hidden="true">✚</span>
+            <div><strong>{{ specialty.title }}</strong><p>{% if specialty.parent %}{{ specialty.parent.title }} · {% endif %}View doctors</p></div>
+        </a>
+    {% empty %}
+        <p>No matching specialties. Try a different name or filter.</p>
+    {% endfor %}
+</div>
+{% endblock %}

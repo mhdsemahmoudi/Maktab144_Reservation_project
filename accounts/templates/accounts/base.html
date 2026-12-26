@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Account{% endblock %} | NobatYar</title>
+    <link rel="stylesheet" href="{% static 'accounts/account.css' %}">
+    <link rel="stylesheet" href="{% static 'core/site.css' %}">
+    <link rel="stylesheet" href="{% static 'doctors/directory.css' %}">
+    <script defer src="{% static 'accounts/account.js' %}"></script>
+</head>
+<body>
+    {% url 'core:home' as home %}
+    {% url 'core:about' as about %}
+    {% url 'core:contact' as contact %}
+    {% url 'dev_doctor_slot_add' as add_slot %}
+    {% url 'public_reserve_request' as public_request %}
+    <header class="site">
+        <a class="brand" href="{% if home %}{{ home }}{% else %}{% url 'accounts:login' %}{% endif %}">
+            <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+                <rect width="36" height="36" rx="11" fill="#3473fa"/>
+                <path d="M4 19h8l4-10 5 18 4-8h7" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            NobatYar
+        </a>
+            <nav class="pages" aria-label="Main">
+                {% if home %}<a href="{{ home }}" {% if request.path == home %}aria-current="page"{% endif %}>Home</a>{% endif %}
+                <a href="{% url 'doctors:doctor-list' %}" {% if request.resolver_match.url_name == 'doctor-list' %}aria-current="page"{% endif %}>Doctors</a>
+                <a href="{% url 'doctors:specialty-list' %}" {% if request.resolver_match.url_name == 'specialty-list' %}aria-current="page"{% endif %}>Specialties</a>
+                {% if user.role == 'DOCTOR' %}<a href="{% url 'doctors:doctor-own-profile' %}">My profile</a>{% endif %}
+                {% if user.role == 'DOCTOR' and add_slot %}
+                    <a href="{{ add_slot }}" {% if request.path == add_slot %}aria-current="page"{% endif %}>Add availability</a>
+                {% elif user.role == 'PATIENT' and public_request %}
+                    <a href="{{ public_request }}" {% if request.path == public_request %}aria-current="page"{% endif %}>Request appointment</a>
+                {% endif %}
+                {% if about %}<a href="{{ about }}" {% if request.path == about %}aria-current="page"{% endif %}>About us</a>{% endif %}
+                {% if contact %}<a href="{{ contact }}" {% if request.path == contact %}aria-current="page"{% endif %}>Contact us</a>{% endif %}
+            </nav>
+        {% if not user.is_authenticated %}
+            <nav aria-label="Account">
+                <a href="{% url 'accounts:login' %}" {% if request.resolver_match.url_name == "login" %}aria-current="page"{% endif %}>Log in</a>
+                <a href="{% url 'accounts:patient_signup' %}" {% if signup_type %}aria-current="page"{% endif %}>Sign up</a>
+            </nav>
+        {% else %}
+            <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit">Log out</button></form>
+        {% endif %}
+    </header>
+    {% block main %}
+    <main>
+        <section class="glass {% block layout %}{% endblock %}">
+            {% for message in messages %}<p role="status" class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+    {% endblock %}
+</body>
+</html>

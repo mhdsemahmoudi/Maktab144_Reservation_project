@@ -1,0 +1,48 @@
+.site .pages { flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.schedule { display: grid; gap: .85rem; grid-template-columns: minmax(0,1fr); }
+.schedule output { color: #99efdf; font-size: .9rem; }
+.request-list { max-height: 22rem; overflow: auto; }
+.request-list div { padding: .85rem 0; border-top: 1px solid #aacaff40; }
+.request-list div ~ p { display: none; }
+@media (max-width: 1020px) {
+    .site .pages { order: 3; width: 100%; justify-content: center; }
+}
+.chips a, .listing, .profile-card, .booking {
+    display: block;
+    background: linear-gradient(135deg,#ffffff14,#4378ff10);
+    border: 1px solid #aacaff40;
+    border-radius: 1.35rem;
+    color: #eef7ff;
+    text-decoration: none;
+    backdrop-filter: blur(18px);
+    min-width: 0;
+}
+.chips a { padding: .5rem 1rem; }
+.listing { display: flex; align-items: center; gap: 1rem; padding: 1.4rem; }
+.listing::after { content: "→"; color: #87e7ef; margin-left: auto; }
+.listing:hover, .chips a:hover { border-color: #87e7ef; background-color: #2666ca44; }
+.listing p { margin: .15rem 0 0; }
+.listing ~ .no-match { display: none; }
+.specialty-search { display: flex; align-items: center; gap: .7rem; margin: 1.6rem 0; }
+.specialty-search select { max-width: 15rem; }
+.specialty-search button { width: auto; padding-inline: 2rem; }
+.doctor-layout { display: grid; grid-template-columns: 2fr 3fr; gap: 1.4rem; align-items: start; margin-top: 1.5rem; }
+.profile-card, .booking { padding: clamp(1.2rem,3vw,2.3rem); }
+.profile-card .avatar { width: 4rem; height: 4rem; font-size: 1.5rem; }
+.profile-card dl { border-top: 1px solid #ffffff26; padding-top: .5rem; }
+.profile-card dt { font-size: .85rem; color: #b7cae9; margin-top: 1rem; }
+.profile-card dd { margin: .15rem 0; }
+.booking h2 { margin-top: 0; }
+.action { display: inline-block; background: #225adf; color: white; padding: .75rem 1rem; border-radius: .85rem; text-decoration: none; }
+.times { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,195px),1fr)); gap: .7rem; margin-bottom: 1.4rem; max-height: 22rem; overflow: auto; }
+.times > * { display: flex; align-items: center; gap: .5rem; padding: .8rem; border-radius: .8rem; background: #06152d80; border: 1px solid #aacaff44; }
+.times label { cursor: pointer; }
+.times input { width: 1rem; margin: 0; accent-color: #74eee4; }
+.times label:has(:checked), .times label:focus-within { background: #11758055; border-color: #74eee4; }
+.booking button:disabled { opacity: .55; cursor: not-allowed; }
+.booking small { display: block; margin-top: .75rem; }
+@media (max-width: 720px) {
+    .doctor-layout { grid-template-columns: minmax(0,1fr); }
+    .specialty-search { flex-direction: column; align-items: stretch; }
+    .specialty-search select { max-width: none; }
+}

@@ -1,0 +1,13 @@
+{% extends "core/base.html" %}
+{% block title %}About us{% endblock %}
+{% block page %}
+<section class="intro info">
+    <div>
+        <p class="eyebrow">About us</p>
+        <h1>About <span>NobatYar</span></h1>
+        <div class="story">{{ about_text|cut:"About Us"|linebreaks }}</div>
+        {% if home %}<a href="{{ home }}">Find a doctor →</a>{% endif %}
+    </div>
+    {% include "core/pulse.html" %}
+</section>
+{% endblock %}

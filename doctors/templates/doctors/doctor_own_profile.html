@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block title %}My profile{% endblock %}
+{% block page %}
+<p class="eyebrow">My profile</p>
+<div class="doctor-layout">
+    {% include "doctors/profile.html" with private=True %}
+    <section class="booking">
+        <h2>Manage availability</h2>
+        {% url 'dev_doctor_slot_add' as add_slot %}
+        {% if add_slot %}<a class="action" href="{{ add_slot }}">Add an available time</a>{% else %}<p>Scheduling is currently unavailable.</p>{% endif %}
+        <p><a href="{% url 'doctors:doctor-detail' doctor.pk %}">View public profile →</a></p>
+        {% if user.role == "DOCTOR" and doctor.user_id == user.pk %}
+            <h2>Open requests · {{ doctor.specialities.title }}</h2>
+            {% now "U" as current %}
+            <div class="request-list">
+                {% for item in doctor.specialities.pending_requests.all|dictsort:"date_time" %}
+                    {% if item.status == "PD" and not item.doctor_id and item.patient_id and item.date_time|date:"U"|add:"0" > current|add:"0" %}
+                        <div>Request #{{ item.pk }} · {% include "reservations/time.html" %}</div>
+                    {% endif %}
+                {% endfor %}
+                <p>No open requests for this specialty.</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

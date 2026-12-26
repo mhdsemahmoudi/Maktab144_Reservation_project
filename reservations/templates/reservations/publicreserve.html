@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block title %}Request an appointment{% endblock %}
+{% block page %}
+<div class="doctor-layout">
+    <section>
+        <p class="eyebrow">Appointment request</p>
+        <h1>Choose a specialty</h1>
+        <p>Doctors in this specialty can see your preferred time. Your appointment is not confirmed until a doctor accepts.</p>
+        <a href="{% url 'doctors:doctor-list' %}">Prefer a specific doctor? Browse doctors →</a>
+    </section>
+    <section class="booking">
+        {% if form.is_bound and not form.errors %}
+            <h2>Request submitted</h2>
+            <p>{{ form.cleaned_data.specialty }} · {% include "reservations/time.html" with item=form.cleaned_data %}</p>
+            <a class="action" href="{% url 'public_reserve_request' %}">Start another request</a>
+        {% else %}
+            <h2>Preferred appointment</h2>
+            {% include "reservations/schedule.html" with submit="Send request" %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

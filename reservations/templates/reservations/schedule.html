@@ -1,0 +1,34 @@
+<form method="post" class="schedule">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% if form.specialty %}
+        <label for="id_specialty">Medical specialty</label>
+        <select name="specialty" id="id_specialty" required>
+            <option value="">Choose a specialty</option>
+            {% for specialty in form.specialty.field.queryset %}
+                <option value="{{ specialty.pk }}" {% if form.is_bound %}{% if form.specialty.value == specialty.pk|stringformat:"s" %}selected{% endif %}{% elif request.GET.specialty == specialty.pk|stringformat:"s" %}selected{% endif %}>{{ specialty.title }}</option>
+            {% endfor %}
+        </select>
+        {{ form.specialty.errors }}
+    {% endif %}
+    <label for="{{ form.date_time.id_for_label }}">Date and time (UTC)</label>
+    {{ form.date_time }}
+    {{ form.date_time.errors }}
+    <output for="{{ form.date_time.id_for_label }}">Select a future time to preview it in Tehran.</output>
+    <button type="submit">{{ submit }}</button>
+</form>
+<script>
+    const schedule = document.querySelector(".schedule");
+    const dateField = schedule.elements.date_time;
+    const preview = schedule.querySelector("output");
+    const hint = preview.textContent;
+    const tehran = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short"
+    });
+    dateField.min = new Date(Date.now() + 60000).toISOString().slice(0, 16);
+    function updatePreview() {
+        preview.textContent = dateField.value ? "Tehran time: " + tehran.format(new Date(dateField.value + "Z")) : hint;
+    }
+    dateField.addEventListener("input", updatePreview);
+    updatePreview();
+</script>

@@ -1,0 +1,9 @@
+{% extends "accounts/base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+    <p class="eyebrow">Patient & doctor access</p>
+    <h1>Log in</h1>
+    <p>Use the phone number or email linked to your account.</p>
+    {% include "accounts/form.html" with submit="Log in" %}
+    <p class="foot">New to NobatYar? <a href="{% url 'accounts:patient_signup' %}">Create an account</a></p>
+{% endblock %}

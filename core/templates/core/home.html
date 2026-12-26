@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% block title %}Find care{% endblock %}
+{% block page %}
+{% url 'core:home' as home %}
+<section class="intro">
+    <div>
+        <p class="eyebrow">NobatYar · Medical directory</p>
+        <h1>Find the right doctor <span>for you.</span></h1>
+        <form class="finder" role="search" method="get" action="{{ home }}">
+            <input type="search" name="q" aria-label="Doctor or specialty" placeholder="Doctor or specialty" value="{{ request.GET.q }}" required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    {% include "core/pulse.html" %}
+</section>
+{% if request.GET.q %}
+    <div class="results"><h2>Results for “{{ request.GET.q }}”</h2><a href="{{ home }}">Clear search</a></div>
+{% elif doctors_count != None %}
+    <div class="numbers">
+        <div><b>{{ doctors_count }}</b>Doctors</div>
+        <div><b>{{ specialties_count }}</b>Specialties</div>
+        <div><b>{{ reservations_count }}</b>Approved appointments</div>
+    </div>
+{% endif %}
+{% with route=request.resolver_match.url_name %}
+    {% if route == "count_doctors" %}<h2>Doctors: {{ doctors }}</h2>
+    {% elif route == "count_specialties" %}<h2>Specialties: {{ specialties }}</h2>
+    {% elif route == "count_reservations" %}<h2>Approved appointments: {{ reservations }}</h2>
+    {% elif request.GET.q and doctors_count != None %}
+        {% include "core/directory.html" with specialties=search_specialties doctors=search_doctors %}
+    {% else %}
+        {% include "core/directory.html" %}
+    {% endif %}
+{% endwith %}
+{% endblock %}

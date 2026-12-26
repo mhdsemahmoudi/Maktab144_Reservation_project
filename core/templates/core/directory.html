@@ -1,0 +1,28 @@
+{% if specialties != None %}
+<section>
+    <h2>Medical specialties</h2>
+    <div class="chips">
+        {% for specialty in specialties %}
+            <a href="{% url 'doctors:doctors-by-specialty' specialty.pk %}">{{ specialty.title }}</a>
+        {% empty %}
+            <p>No specialties found.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% if doctors != None %}
+<section>
+    <h2>Doctors</h2>
+    <div class="profiles">
+        {% for doctor in doctors %}
+            {% if doctor.user.is_active %}
+                <a class="listing" href="{% url 'doctors:doctor-detail' doctor.pk %}">
+                    <div class="avatar" aria-hidden="true">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>
+                    <div><strong>Dr. {{ doctor.user.get_full_name }}</strong><p>{{ doctor.specialities.title }}</p></div>
+                </a>
+            {% endif %}
+        {% endfor %}
+        <p class="no-match">No doctors found.</p>
+    </div>
+</section>
+{% endif %}

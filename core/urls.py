@@ -12,4 +12,7 @@ urlpatterns = [
     path("home/count-reservations/", views.count_successful_reservations, name="count_reservations"),
     path("home/specialties/", views.list_specialties, name="list_specialties"),
     path("home/doctors/", views.list_doctors, name="list_doctors"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
+
 ]

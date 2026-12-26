@@ -2,6 +2,8 @@ from django.shortcuts import render
 from doctors.models import MedicalSpecialties, DoctorProfile
 from reservations.models import Reservation
 from django.db.models import Q
+from patients.models import PatientProfile
+
 
 
 
@@ -39,6 +41,55 @@ def home(request):
         }
     )
 
+
+def about(request):
+    doctors_count = DoctorProfile.objects.count()
+
+    specialties_count = MedicalSpecialties.objects.count()
+
+    reservations_count = Reservation.objects.filter(
+        status=Reservation.Status.APPROVED).count()
+
+    patients_count = PatientProfile.objects.count()
+
+    about_text = ("""
+        About Us
+        Our platform makes booking medical appointments easier and more convenient.
+        We connect patients with doctors across different medical specialties,
+        helping users find the right doctor and request appointments online.
+
+        Our goal is to provide a simple, accessible, and reliable healthcare
+        experience for everyone.
+        Your Health, Our Priority.
+    """)
+
+    return render(
+        request,
+        "core/about.html",
+        {
+            "about_text": about_text,
+            # "doctors_count": doctors_count,
+            # "specialties_count": specialties_count,
+            # "reservations_count": reservations_count,
+            # "patients_count": patients_count,
+        }
+    )
+
+
+def contact(request):
+    phone = "+989123456789"
+    adress = """
+        Iran - Tehran - Square Vanak - Molla Sadra Street, 77   
+        """
+
+    return render(
+        request,
+        "core/contact.html",
+        {
+            "phone": phone,
+            "adress": adress,
+        }
+    )
 
 
 def search(request):

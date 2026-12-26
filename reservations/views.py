@@ -16,9 +16,11 @@ from .models import Reservation
 def get_doctor(request):
     user = request.user
     if not user.is_authenticated:
+        print('auth error')
         return None
 
-    if not user.is_active or user.role != CustomUser.Role.DOCTOR:
+    if  user.role != CustomUser.Role.DOCTOR:
+        
         return None
 
     return DoctorProfile.objects.filter(user=user).first()
@@ -40,7 +42,7 @@ def doctor_slot_create(request):
 
     if doctor is None:
         messages.error(request, 'You are not a doctor.')
-        return redirect('home')
+        return redirect('core:home')
 
     if request.method == "POST":
 
@@ -283,16 +285,16 @@ def reserve_slot(request, reservation_id):
         except PatientProfile.DoesNotExist:
             messages.error(request, 'your not a patient.....')
 
-            return redirect('home')
+            return redirect('core:home')
         reservation = get_object_or_404(Reservation, id=reservation_id)
 
         if reservation.status != Reservation.Status.FREE or reservation.patient is not None:
             messages.error(request, 'this time is already reserved!!')
-            return redirect('doctor_detail', doctor_id=reservation.doctor.id)
+            return redirect('doctors:doctor-detail', pk=reservation.doctor.id)
 
         if reservation.date_time <= timezone.now():
             messages.error(request, 'time of reservation is past')
-            return redirect('doctor_detail', doctor_id=reservation.doctor.id)
+            return redirect('doctors:doctor-detail', pk=reservation.doctor.id)
 
         reservation.patient = patient_profile
         reservation.status = Reservation.Status.PENDING
@@ -302,7 +304,7 @@ def reserve_slot(request, reservation_id):
 
         # return redirect('my_reservations')
 
-    return redirect('home')
+    return redirect('core:home')
 
 
 @login_required
@@ -338,7 +340,7 @@ def public_reserve_request(request):
     patient = get_patient(request)
     if patient is None:
         messages.error(request, 'your not a patient!!!')
-        return redirect('home')
+        return redirect('core:home')
 
     if request.method == 'POST':
         form = PublicReserveRequestForm(request.POST)

@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Dr. {{ doctor.user.get_full_name }}{% endblock %}
+{% block page %}
+<a href="{% url 'doctors:doctor-list' %}">← All doctors</a>
+<div class="doctor-layout">
+    {% include "doctors/profile.html" %}
+    {% url 'reserve_slot' 0 as reserve_url %}
+    {% url 'doctor_free_times' doctor.pk as times_url %}
+    <section class="booking" data-doctor="{{ doctor.pk }}" data-times="{{ times_url }}" data-reserve="{{ reserve_url }}">
+        <h2>Available appointments</h2>
+        {% if reserve_url %}
+            <p role="status" id="availability">Loading available times…</p>
+            <noscript>Enable JavaScript to check appointment times.</noscript>
+            <button id="retry" hidden>Try again</button>
+            {% if user.role == 'PATIENT' %}
+                <form method="post" id="request-slot">
+                    {% csrf_token %}
+                    <div class="times"></div>
+                    <button disabled type="submit">Request appointment</button>
+                    <small>Requests are subject to the doctor’s approval.</small>
+                </form>
+            {% else %}
+                <div class="times"></div>
+                {% if not user.is_authenticated %}
+                    <a class="action" href="{% url 'accounts:login' %}" target="_blank" rel="noopener">Log in to book ↗</a>
+                    <p>After logging in, return here and <a href="">refresh this page</a>.</p>
+                {% else %}
+                    <p>Only patients can request appointments.</p>
+                {% endif %}
+            {% endif %}
+            <script defer src="{% static 'doctors/slots.js' %}"></script>
+        {% else %}
+            <p>Online booking is currently unavailable.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

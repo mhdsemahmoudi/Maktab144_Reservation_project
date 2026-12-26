@@ -1,11 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout, get_user_model
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 
 from .forms import LoginForm, PatientSignupForm, DoctorSignupForm, PasswordResetForm
 from core.models import Config
 from patients.models import PatientProfile
 from doctors.models import DoctorProfile
+
 
 
 def login_view(request):
@@ -22,7 +24,9 @@ def login_view(request):
             if user.role == "ADMIN":
                 return redirect("/admin/")
             else:
-                return redirect("/")
+
+                return redirect('core:home')
+
     else:
         form = LoginForm(request=request)
 

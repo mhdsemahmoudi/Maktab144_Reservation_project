@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block page %}
+<p class="eyebrow">Medical directory</p>
+{% if request.resolver_match.kwargs.specialty_id %}
+    <h1>{{ doctors.0.specialities.title|default:"Selected specialty" }}</h1>
+    <a href="{% url 'doctors:specialty-list' %}">← All specialties</a>
+{% else %}
+    <h1>Find a doctor</h1>
+    <a href="{% url 'doctors:specialty-list' %}">Browse by specialty →</a>
+{% endif %}
+{% if user.role == "PATIENT" and public_request %}
+    <p><a class="action" href="{{ public_request }}{% if request.resolver_match.kwargs.specialty_id %}?specialty={{ request.resolver_match.kwargs.specialty_id }}{% endif %}">Request an appointment by specialty</a></p>
+{% endif %}
+{% include "core/directory.html" %}
+{% endblock %}

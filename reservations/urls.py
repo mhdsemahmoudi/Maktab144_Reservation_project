@@ -11,7 +11,7 @@ if settings.DEBUG:
         path(
             "doctors/slots/add/",
             doctor_slot_create,
-            name="dev_doctor_slot_add",
+            name="doctor_slot_add",
 
         ),
         path('doctors/<int:doctor_id>/free-times',doctor_free_times),

@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% block title %}Contact us{% endblock %}
+{% block page %}
+<section class="intro info">
+    <div>
+        <p class="eyebrow">Contact us</p>
+        <h1>Get in <span>touch.</span></h1>
+        <div class="contact">
+            <h2>Phone</h2>
+            <a href="tel:{{ phone }}">{{ phone }}</a>
+            <h2>Office address</h2>
+            <address>{{ adress }}</address>
+        </div>
+    </div>
+    {% include "core/pulse.html" %}
+</section>
+{% endblock %}

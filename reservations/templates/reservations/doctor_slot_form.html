@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% block title %}Add availability{% endblock %}
+{% block page %}
+<div class="doctor-layout">
+    <section>
+        <a href="{% url 'doctors:doctor-own-profile' %}">← My profile</a>
+        <h1>Add availability</h1>
+        <p>Dr. {{ user.get_full_name }} · {{ user.doctor_profile.specialities.title }}</p>
+        <p>Monthly limit: {{ user.doctor_profile.reserve_number_limit }} appointments</p>
+        <a href="{% url 'doctors:doctor-detail' user.doctor_profile.pk %}">View my available times →</a>
+    </section>
+    <section class="booking">
+        <h2>New appointment slot</h2>
+        <p>Patients can request this time on your public profile.</p>
+        {% include "reservations/schedule.html" with submit="Save available time" %}
+    </section>
+</div>
+{% endblock %}

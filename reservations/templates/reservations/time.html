@@ -1,0 +1,2 @@
+{% load tz %}
+<time datetime="{{ item.date_time|utc|date:'c' }}">{{ item.date_time|timezone:"Asia/Tehran"|date:"j M Y, H:i" }} Tehran</time>
